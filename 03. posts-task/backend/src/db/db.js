@@ -9,7 +9,7 @@ let connectDb = async () => {
      
         if(!process.env.MONGODB_URI) {
             console.log('error in fetching MONGODB_URI');
-            return;
+            throw new Error('MONGODB_URI is missing');
         }
 
         await mongoose.connect(process.env.MONGODB_URI);
@@ -18,6 +18,7 @@ let connectDb = async () => {
     } catch (error) {
         console.log(error);
         console.log('error in connected to db');
+        throw error;
     }
 }
 
